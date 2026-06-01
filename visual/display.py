@@ -1,13 +1,21 @@
+import json
 import time
 import pygame
+from pathlib import Path
 
-data = {
-        "2024/01": 150, 
-        "2024/02": 90, 
-        "2024/03": 88,
-        "2024/04": 44,
-        "2024/05": 111
-        }
+
+root_folder = Path(__file__).parents[1]
+data_path = root_folder / "data/data.json"
+
+with open(data_path, "r") as f:
+    data = json.load(f)
+
+# count the items in the dictionary
+print("Records in the historical data: ", len(data))
+
+# animation speed
+speed = 3600 / len(data)
+
 pygame.init()
 # define the RGB value
 white = (255, 255, 255)
@@ -27,7 +35,6 @@ print(resolution)
 flags = pygame.FULLSCREEN
 
 gameWindow = pygame.display.set_mode(resolution[0], flags)
-#animation speed
 screen = pygame.display.get_surface()
 centerx=gameWindow.get_width()/2
 centery=gameWindow.get_height()/2
@@ -51,7 +58,7 @@ while running:
         textpos = text.get_rect(centerx=centerx, centery=centery)
         gameWindow.blit(text, textpos)
         pygame.display.update()
-        time.sleep(2)
+        time.sleep(speed)
         screen.fill(black, (centerx-20, centery-20, 150, 50))
 
     for event in pygame.event.get():
