@@ -31,6 +31,7 @@ reg1, reg2 = struct.unpack('>HH', raw)      # two 16-bit registers
 client.write_register(0x3001, reg1, device_id=device_id)
 client.write_register(0x3002, reg2, device_id=device_id)
 
+# start the pump
 client.write_coil(0x1001, True, device_id=device_id)
 client.write_coil(0x1002, True, device_id=device_id)
 
